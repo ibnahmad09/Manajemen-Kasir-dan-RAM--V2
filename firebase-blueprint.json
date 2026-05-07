@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "ram": {
+      "title": "RAM",
+      "description": "Details of the RAM station",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "notaFooterText": { "type": "string" },
+        "roundingMode": { "type": "string", "enum": ["none", "nearest_100", "nearest_500", "nearest_1000"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "isActive"]
+    },
+    "user": {
+      "title": "User",
+      "description": "System user profiles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ramId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "cashier", "owner"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "role", "status"]
+    },
+    "farmer": {
+      "title": "Farmer",
+      "description": "Farmer profiles linked to a RAM",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ramId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ramId", "name", "status"]
+    },
+    "palmPrice": {
+      "title": "Palm Price",
+      "description": "Historical and current palm oil prices",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ramId": { "type": "string" },
+        "pricePerKg": { "type": "number" },
+        "effectiveDate": { "type": "string", "format": "date-time" },
+        "note": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ramId", "pricePerKg", "effectiveDate"]
+    },
+    "weighingTransaction": {
+      "title": "Weighing Transaction",
+      "description": "Detailed weighing operations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ramId": { "type": "string" },
+        "farmerId": { "type": "string" },
+        "farmerNameSnapshot": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "cashierNameSnapshot": { "type": "string" },
+        "notaNumber": { "type": "string" },
+        "transactionDate": { "type": "string", "format": "date-time" },
+        "grossWeight": { "type": "number" },
+        "tareWeight": { "type": "number" },
+        "initialWeight": { "type": "number" },
+        "hasDeduction": { "type": "boolean" },
+        "deductionPercentage": { "type": "number" },
+        "deductionWeight": { "type": "number" },
+        "netWeight": { "type": "number" },
+        "palmPricePerKg": { "type": "number" },
+        "palmTotalAmount": { "type": "number" },
+        "hasSorting": { "type": "boolean" },
+        "sortingWeight": { "type": "number" },
+        "sortingPricePerKg": { "type": "number" },
+        "sortingTotalAmount": { "type": "number" },
+        "grossTotalAmount": { "type": "number" },
+        "previousDebtAmount": { "type": "number" },
+        "debtPaidAmount": { "type": "number" },
+        "remainingDebtAmount": { "type": "number" },
+        "finalPaidAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "transfer"] },
+        "cashierBalanceDeducted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "printed", "revised", "cancelled"] },
+        "printedAt": { "type": "string", "format": "date-time" },
+        "revisionOf": { "type": "string" },
+        "revisionNumber": { "type": "number" },
+        "revisionReason": { "type": "string" },
+        "isLatestVersion": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ramId", "farmerId", "notaNumber", "transactionDate", "status"]
+    },
+    "farmerDebt": {
+      "title": "Farmer Debt",
+      "description": "Debt and payment ledger for farmers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ramId": { "type": "string" },
+        "farmerId": { "type": "string" },
+        "farmerNameSnapshot": { "type": "string" },
+        "type": { "type": "string", "enum": ["loan", "payment", "adjustment"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ramId", "farmerId", "type", "amount"]
+    },
+    "cashierCashEntry": {
+      "title": "Cashier Cash Entry",
+      "description": "Operational cash flow tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ramId": { "type": "string" },
+        "cashierId": { "type": "string" },
+        "cashierNameSnapshot": { "type": "string" },
+        "type": { "type": "string", "enum": ["cash_in", "expense", "farmer_payment"] },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "transfer"] },
+        "category": { "type": "string", "enum": ["modal_kasir", "bayar_petani", "admin_bank", "lain_lain"] },
+        "description": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "entryDate": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ramId", "cashierId", "type", "amount", "category"]
+    },
+    "auditLog": {
+      "title": "Audit Log",
+      "description": "Activity tracking for compliance",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ramId": { "type": "string" },
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "collectionName": { "type": "string" },
+        "recordId": { "type": "string" },
+        "oldData": { "type": "object" },
+        "newData": { "type": "object" },
+        "ipAddress": { "type": "string" },
+        "userAgent": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "action"]
+    }
+  },
+  "firestore": {
+    "rams": { "schema": "ram", "description": "Collection of RAM stations" },
+    "users": { "schema": "user", "description": "Collection of system users" },
+    "farmers": { "schema": "farmer", "description": "Collection of farmers" },
+    "palmPrices": { "schema": "palmPrice", "description": "History of palm oil prices" },
+    "weighingTransactions": { "schema": "weighingTransaction", "description": "Weighing transactions" },
+    "farmerDebts": { "schema": "farmerDebt", "description": "Farmer debt ledger" },
+    "cashierCashEntries": { "schema": "cashierCashEntry", "description": "Cashier operational cash entries" },
+    "auditLogs": { "schema": "auditLog", "description": "System audit logs" }
+  }
+}
