@@ -94,7 +94,7 @@ export default function ReportsPage({ user }: { user: UserProfile }) {
         tx.initialWeight,
         `${tx.deductionPercentage}%`,
         tx.netWeight,
-        formatRupiah(tx.palmPricePerKg).replace('Rp', ''),
+        formatRupiah(tx.palmPricePerKg),
         formatRupiah(tx.finalPaidAmountRounded)
       ]),
       startY: 30,
@@ -212,7 +212,7 @@ export default function ReportsPage({ user }: { user: UserProfile }) {
                   <td className="px-2 py-4 text-right font-mono font-medium text-amber-700 text-xs">{tx.initialWeight}</td>
                   <td className="px-2 py-4 text-right font-mono text-zinc-500 text-[10px]">{tx.deductionPercentage}%</td>
                   <td className="px-2 py-4 text-right font-mono font-bold text-emerald-700 text-xs">{tx.netWeight}</td>
-                  <td className="px-2 py-4 text-right font-mono text-zinc-500 text-[10px]">{formatRupiah(tx.palmPricePerKg).replace('Rp', '')}</td>
+                  <td className="px-2 py-4 text-right font-mono text-zinc-500 text-[10px]">{formatRupiah(tx.palmPricePerKg)}</td>
                   <td className="px-2 py-4 text-right font-mono font-black text-zinc-900 text-xs">{formatRupiah(tx.finalPaidAmountRounded)}</td>
                 </tr>
               )) : (

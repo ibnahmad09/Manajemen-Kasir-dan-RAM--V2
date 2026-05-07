@@ -93,23 +93,23 @@ export function ThermalNota({ transaction, ram, onBack }: ThermalNotaProps) {
         <div className="space-y-1">
           <div className="flex justify-between">
             <span>HARGA SAWIT/KG:</span>
-            <span>{formatRupiah(transaction.palmPricePerKg).replace('Rp', '')}</span>
+            <span>{formatRupiah(transaction.palmPricePerKg)}</span>
           </div>
           <div className="flex justify-between font-bold">
             <span>TOTAL SAWIT:</span>
-            <span>{formatRupiah(transaction.palmTotalAmount).replace('Rp', '')}</span>
+            <span>{formatRupiah(transaction.palmTotalAmount)}</span>
           </div>
           
           {transaction.hasSorting && (
             <div className="flex justify-between">
               <span>SORTIRAN ({formatKg(transaction.sortingWeight)}):</span>
-              <span>{formatRupiah(transaction.sortingTotalAmount).replace('Rp', '')}</span>
+              <span>{formatRupiah(transaction.sortingTotalAmount)}</span>
             </div>
           )}
           
           <div className="flex justify-between font-bold border-t border-dotted border-black pt-1">
             <span>TOTAL KOTOR:</span>
-            <span>{formatRupiah(transaction.grossTotalAmount).replace('Rp', '')}</span>
+            <span>{formatRupiah(transaction.grossTotalAmount)}</span>
           </div>
         </div>
 
@@ -118,15 +118,15 @@ export function ThermalNota({ transaction, ram, onBack }: ThermalNotaProps) {
         <div className="space-y-1">
           <div className="flex justify-between">
             <span>HUTANG SEBELUMNYA:</span>
-            <span>{formatRupiah(transaction.previousDebtAmount).replace('Rp', '')}</span>
+            <span>{formatRupiah(transaction.previousDebtAmount)}</span>
           </div>
           <div className="flex justify-between font-bold text-red-600">
             <span>BAYAR HUTANG (-):</span>
-            <span>{formatRupiah(transaction.debtPaidAmount).replace('Rp', '')}</span>
+            <span>{formatRupiah(transaction.debtPaidAmount)}</span>
           </div>
           <div className="flex justify-between text-[8px] italic">
             <span>SISA HUTANG:</span>
-            <span>{formatRupiah(transaction.remainingDebtAmount).replace('Rp', '')}</span>
+            <span>{formatRupiah(transaction.remainingDebtAmount)}</span>
           </div>
         </div>
 
@@ -150,6 +150,7 @@ export function ThermalNota({ transaction, ram, onBack }: ThermalNotaProps) {
           
           <div className="border-t border-dashed border-black pt-4">
             <p className="text-[8px] normal-case">{ram.notaFooterText}</p>
+            <p className="text-[7px] mt-2 font-bold normal-case">NB. Harap hitung kembali uang anda, kami tidak menerima komplain saat sudah keluar dari RAMP</p>
             <p className="text-[6px] mt-2 text-zinc-400">TERIMA KASIH ATAS KEPERCAYAANNYA</p>
           </div>
         </div>
